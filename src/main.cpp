@@ -29,9 +29,8 @@ class $modify(CCScheduler) {
         if (timer < 0.1f) return;
         timer = 0.f;
 
-        if (!Mod::get()->getSettingValue<bool>("enabled")) return;
         std::string real = GameManager::get()->m_playerName;
-        std::string fake = Mod::get()->getSettingValue<std::string>("username");
+        std::string fake = Mod::get()->getSettingValue<std::string>("thename");
         if (real.empty() || fake.empty() || real == fake) return;
 
         renameIn(CCDirector::get()->getRunningScene(), real, fake);
